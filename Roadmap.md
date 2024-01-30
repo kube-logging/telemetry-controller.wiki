@@ -7,8 +7,9 @@ Not implemented currently
 Go with the simplest possible solution.
 
 Existing alternatives currently (and possible improvement ideas)
-- a
-- b
+- silly config check is available by default
+- there is an option in the collector for syntax check, not implemented for the operator
+- implementing a full config check by running an isolated job (for the future)
 
 ## Persistent buffering and file position
 
