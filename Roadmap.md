@@ -1,3 +1,7 @@
+## Hot reload
+
+Not implemented currently
+
 ## Configcheck
 
 Go with the simplest possible solution.
