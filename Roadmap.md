@@ -1,6 +1,6 @@
 ## Hot reload
 
-Not implemented currently
+Not implemented currently and it seems they are reluctant to do reloads in general: https://github.com/open-telemetry/opentelemetry-operator/issues/2032
 
 ## Configcheck
 
