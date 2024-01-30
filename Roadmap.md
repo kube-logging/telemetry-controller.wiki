@@ -10,6 +10,17 @@ Existing alternatives currently (and possible improvement ideas)
 - a
 - b
 
+## Persistent buffering and file position
+
+https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/filelogreceiver/README.md
+
+Buffering and retry helper: 
+https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/exporterhelper/README.md
+
+Bindplane example:
+https://github.com/search?q=repo%3AobservIQ%2Fbindplane-agent+sending_queue&type=code
+
+
 ## Metrics
 
 We lack a complete solution for collecting byte metrics, although we plan to use the count connector already. There is another approach that doesn't involve duplicating logs which is implemented in bindplane:
