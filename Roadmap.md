@@ -21,6 +21,8 @@ https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/exp
 Bindplane example:
 https://github.com/search?q=repo%3AobservIQ%2Fbindplane-agent+sending_queue&type=code
 
+TODO:
+- [ ] buffer metrics?
 
 ## Metrics
 
@@ -31,4 +33,5 @@ We have to keep considering both approaches until we can have a good measurement
 
 (Discussion ftr https://axoflow.slack.com/archives/C04HPRT4JH3/p1705938608863419)
 
-TODO: check opamp what kind of metrics it provides
+TODO:
+- [ ] check opamp what kind of metrics it provides
