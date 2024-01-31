@@ -30,3 +30,5 @@ https://github.com/observIQ/bindplane-agent/tree/release/v1.43.0/processor/metri
 We have to keep considering both approaches until we can have a good measurement.
 
 (Discussion ftr https://axoflow.slack.com/archives/C04HPRT4JH3/p1705938608863419)
+
+TODO: check opamp what kind of metrics it provides
