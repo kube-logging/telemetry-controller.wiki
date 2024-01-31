@@ -11,6 +11,8 @@ Existing alternatives currently (and possible improvement ideas)
 - there is an option in the collector for syntax check, not implemented for the operator
 - implementing a full config check by running an isolated job (for the future)
 
+See the following issue: https://github.com/open-telemetry/opentelemetry-collector/issues/4205
+
 ## Persistent buffering and file position
 
 https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/filelogreceiver/README.md
