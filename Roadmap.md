@@ -1,6 +1,6 @@
 ## Hot reload
 
-Not implemented currently and it seems they are reluctant to do reloads in general: https://github.com/open-telemetry/opentelemetry-operator/issues/2032
+Implemented in the collector but need to be wired through the operator which doesn't support it just yet.
 
 ## Configcheck
 
