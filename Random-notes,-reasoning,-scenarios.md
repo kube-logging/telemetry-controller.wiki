@@ -7,3 +7,6 @@
 
 ## Aggregator problem space
 - Immutable configuration
+- Flexible configuration - let everything to be configured, do not stand in the way
+- Secure credentials
+- Automatic secure connections
