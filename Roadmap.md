@@ -35,7 +35,7 @@ https://github.com/search?q=repo%3AobservIQ%2Fbindplane-agent+sending_queue&type
 
 TODO:
 - [ ] buffer metrics?
-- [ ] PVCs (or any alternative) with daemonsets
+- [ ] PVCs (or any alternative) with daemonsets: https://kubernetes.io/docs/concepts/storage/volumes/#local
 
 ## Metrics
 
