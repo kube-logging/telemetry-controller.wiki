@@ -28,6 +28,9 @@ https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/exp
 Bindplane example:
 https://github.com/search?q=repo%3AobservIQ%2Fbindplane-agent+sending_queue&type=code
 
+Please note that the [collector is yet to fully support a graceful shutdown](https://github.com/open-telemetry/opentelemetry-collector/blob/main/CONTRIBUTING.md#graceful-shutdown):
+>Collector does not yet support graceful shutdown but we plan to add it.
+
 TODO:
 - [ ] buffer metrics?
 - [ ] PVCs (or any alternative) with daemonsets: https://kubernetes.io/docs/concepts/storage/volumes/#local
