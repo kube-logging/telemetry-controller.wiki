@@ -54,3 +54,9 @@ We have to keep considering both approaches until we can have a good measurement
 
 TODO:
 - [ ] check opamp what kind of metrics it provides
+
+## Support other sources
+- host logs
+- file based logs through a managed sidecar container
+- logs sent to a network/otlp endpoint directly
+- kubernetes event log
