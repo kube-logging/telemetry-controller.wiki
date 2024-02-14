@@ -1,19 +1,11 @@
-## Collector - Tenant relationship
+## Docker container runtime support
 
-Currently only one collector can manage a tenant which we enforce through the tenant status. We want to allow however multiple different external or internal sources to implement the same tenancy rules. The idea to implement it is to dedicate the current Controller resource to the kubernetes log collection use case and introduce separate CRDs for use cases such as receiving telemetry from external sources (where we process not just logs but metrics and traces as well).
-Even for the Kubernetes collector there is a use case we can think about where the one to many relationship implemented currently is too limited, because we would need multiple connector to be able to implement the global tenant configuration. (the use case is the multiple isolated node groups with a single global infra tenant)
+Currently the receiver configuration is tuned to support containerd only.
 
-## Verify and fix the backpressure problem
-
-When we deal with lots of outputs, one slow output can fill up the queues. If queues are limited there will be backpressure. If there is backpressure the source will stop. The idea here is to use separate receivers per tenant, but this need to be verified.
-
-## Optimization by merging subscriptions
-
-We could possibly optimize for the case when subscriptions have lots of overlap in their labelselector, thus might be sending the same data multiple times to the same destination. Instead of using a routerconnector for subscriptions we could possibly use a single pipeline to add all the subscriptions as subsequent processors and then use a routerconnector for the messages already labeled with the subscription id to route them to the right output.
 
 ## Hot reload
 
-Implemented in the collector but need to be wired through the operator which doesn't support it just yet.
+Look at how hot reload could improve the configuration update flow.
 
 ## Configcheck
 
@@ -22,7 +14,7 @@ Go with the simplest possible solution.
 Existing alternatives currently (and possible improvement ideas)
 - silly config check is available by default
 - there is an option in the collector for syntax check, not implemented for the operator
-- implementing a full config check by running an isolated job (for the future)
+- implementing a full config check by running an isolated job (probably not needed for our scenario, more for an aggregator where custom configs are applied by the user)
 
 See the following issue: https://github.com/open-telemetry/opentelemetry-collector/issues/4205
 
@@ -60,3 +52,16 @@ TODO:
 - file based logs through a managed sidecar container
 - logs sent to a network/otlp endpoint directly
 - kubernetes event log
+
+## Collector - Tenant relationship
+
+Currently only one collector can manage a tenant which we enforce through the tenant status. We want to allow however multiple different external or internal sources to implement the same tenancy rules. The idea to implement it is to dedicate the current Controller resource to the kubernetes log collection use case and introduce separate CRDs for use cases such as receiving telemetry from external sources (where we process not just logs but metrics and traces as well).
+Even for the Kubernetes collector there is a use case we can think about where the one to many relationship implemented currently is too limited, because we would need multiple connector to be able to implement the global tenant configuration. (the use case is the multiple isolated node groups with a single global infra tenant)
+
+## Verify and fix the backpressure problem
+
+When we deal with lots of outputs, one slow output can fill up the queues. If queues are limited there will be backpressure. If there is backpressure the source will stop. The idea here is to use separate receivers per tenant, but this need to be verified.
+
+## Optimization by merging subscriptions
+
+We could possibly optimize for the case when subscriptions have lots of overlap in their labelselector, thus might be sending the same data multiple times to the same destination. Instead of using a routerconnector for subscriptions we could possibly use a single pipeline to add all the subscriptions as subsequent processors and then use a routerconnector for the messages already labeled with the subscription id to route them to the right output.
