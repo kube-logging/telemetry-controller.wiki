@@ -1,2 +1,0 @@
-- Output secret management
-- OTTL elimination from Subscription API
