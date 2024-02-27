@@ -68,3 +68,8 @@ Existing alternatives currently (and possible improvement ideas)
 - implementing a full config check by running an isolated job (probably not needed for our scenario, more for an aggregator where custom configs are applied by the user)
 
 See the following issue: https://github.com/open-telemetry/opentelemetry-collector/issues/4205
+
+## Backlog items
+
+- Output secret management
+- OTTL elimination from Subscription API
