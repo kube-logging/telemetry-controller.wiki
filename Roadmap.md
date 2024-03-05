@@ -73,3 +73,4 @@ See the following issue: https://github.com/open-telemetry/opentelemetry-collect
 
 - Output secret management
 - OTTL elimination from Subscription API
+- Shared output
