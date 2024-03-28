@@ -3,9 +3,25 @@
 Currently only one collector can manage a tenant which we enforce through the tenant status. We want to allow however multiple different external or internal sources to implement the same tenancy rules. The idea to implement it is to dedicate the current Controller resource to the Kubernetes log collection use case and introduce separate CRDs for use cases such as receiving telemetry from external sources (where we process not just logs but metrics and traces as well).
 Even for the Kubernetes collector there is a use case we can think about where the one to many relationship implemented currently is too limited, because we would need multiple connector to be able to implement the global tenant configuration. (the use case is the multiple isolated node groups with a single global infra tenant)
 
-## Pod/namespace label flattening
+## Key flattening
 
-TODO bring it up with otel folks
+The problem we are facing is that the current way to include pod labels (and other resource attributes) is suboptimal in certain cases
+```
+Resource SchemaURL:
+Resource attributes:
+     -> k8s.container.name: Str(log-generator)
+     -> k8s.namespace.name: Str(tenant-demo-2)
+     -> k8s.pod.name: Str(log-generator-7ff5bb5c6f-624pp)
+     -> k8s.container.restart_count: Str(0)
+     -> k8s.pod.uid: Str(a39573bd-f899-491f-a37a-3e8e98c5b003)
+     -> k8s.pod.labels.app.kubernetes.io/instance: Str(log-generator)
+     -> k8s.pod.labels.app.kubernetes.io/name: Str(log-generator)
+     -> k8s.pod.start_time: Str(2024-03-21T10:38:02Z)
+     -> k8s.node.name: Str(loki)
+     -> k8s.pod.labels.pod-template-hash: Str(7ff5bb5c6f)
+     -> k8s.deployment.name: Str(log-generator)
+     -> loki.resource.labels: Str(k8s.pod.name, k8s.namespace.name)
+```
 
 ## Persistent buffering and file position
 
