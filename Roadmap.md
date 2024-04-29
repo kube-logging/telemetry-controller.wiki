@@ -2,6 +2,10 @@
 
 Extend the fluent forward exporter to support our TC -> LO use case.
 
+Extras:
+- namespace labels
+- host name + labels
+
 ## Field customizations
 
 We need a way to provide customization capability for resources the controller creates. The preferred way would be to use the typeoverride solution that we already have for SyslogNG
