@@ -1,3 +1,7 @@
+## Fluent forward
+
+Extend the fluent forward exporter to support our TC -> LO use case.
+
 ## Field customizations
 
 We need a way to provide customization capability for resources the controller creates. The preferred way would be to use the typeoverride solution that we already have for SyslogNG
@@ -97,6 +101,7 @@ See the following issue: https://github.com/open-telemetry/opentelemetry-collect
 
 - Output secret management
 - OTTL elimination from Subscription API
+- Output API revamp (OTLP/Loki/Fluent)
 - Shared output
 - Variable size collector to support different node sizes -> daemonset does not support it
   - Multiple daemonset for a single collector vs multiple collectors
