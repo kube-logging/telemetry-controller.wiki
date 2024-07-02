@@ -103,10 +103,11 @@ See the following issue: https://github.com/open-telemetry/opentelemetry-collect
 
 ## Backlog items
 
+- Daemonset overrides
 - Output secret management
 - OTTL elimination from Subscription API
 - Output API revamp (OTLP/Loki/Fluent)
-- Shared output
+- Restricted / shared outputs
 - Variable size collector to support different node sizes -> daemonset does not support it
   - Multiple daemonset for a single collector vs multiple collectors
 - Loki label -> index support
