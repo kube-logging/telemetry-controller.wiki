@@ -38,7 +38,7 @@ Resource attributes:
 ## Persistent buffering and file position
 
 https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/filelogreceiver/README.md
-- pending upstream fix: 
+- pending upstream fix: https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/31074
 
 Qs:
 - buffer metrics?
